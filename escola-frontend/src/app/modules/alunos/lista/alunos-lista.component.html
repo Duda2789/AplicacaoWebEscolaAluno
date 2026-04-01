@@ -1,0 +1,60 @@
+<div class="layout">
+  <header class="topbar">
+    <span class="topbar-title">Escola</span>
+    <div class="topbar-user">
+      <span>{{ usuario?.nome }}</span>
+      <button class="btn btn-secondary btn-sm" (click)="sair()">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Alunos</h1>
+      <button class="btn btn-primary" (click)="novo()">+ Novo aluno</button>
+    </div>
+
+    <div class="alert alert-error" *ngIf="erro">{{ erro }}</div>
+    <div class="alert alert-success" *ngIf="sucesso">{{ sucesso }}</div>
+
+    <div class="card">
+      <div class="loading" *ngIf="carregando">Carregando...</div>
+
+      <div class="empty" *ngIf="!carregando && alunos.length === 0">
+        Nenhum aluno cadastrado. Clique em "Novo aluno" para começar.
+      </div>
+
+      <table *ngIf="!carregando && alunos.length > 0">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>CPF</th>
+            <th>Telefone</th>
+            <th>Nascimento</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let aluno of alunos">
+            <td>{{ aluno.nome }}</td>
+            <td>{{ aluno.email }}</td>
+            <td>{{ aluno.cpf }}</td>
+            <td>{{ aluno.telefone }}</td>
+            <td>{{ formatarData(aluno.dataNascimento) }}</td>
+            <td class="acoes">
+              <button class="btn btn-secondary btn-sm" (click)="editar(aluno.id)">Editar</button>
+              <button class="btn btn-danger btn-sm" (click)="confirmarDelete(aluno.id)">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <app-confirm-dialog
+    mensagem="Tem certeza que deseja excluir este aluno?"
+    [visivel]="dialogVisivel"
+    (confirmado)="deletar()"
+    (cancelado)="cancelarDelete()"
+  ></app-confirm-dialog>
+</div>

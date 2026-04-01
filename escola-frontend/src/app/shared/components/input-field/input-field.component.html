@@ -1,0 +1,13 @@
+<div class="form-group">
+  <label>{{ label }}</label>
+  <input
+    [type]="type"
+    [placeholder]="placeholder"
+    [value]="value"
+    [disabled]="disabled"
+    [class.is-invalid]="showError"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  />
+  <span class="error-msg" *ngIf="showError">{{ errorMessage }}</span>
+</div>

@@ -1,0 +1,17 @@
+# .NET (Visual Studio, etc)
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.vscode/
+
+# Outros
+.DS_Store
+Thumbs.db

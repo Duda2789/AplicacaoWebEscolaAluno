@@ -1,0 +1,9 @@
+<div class="overlay" *ngIf="visivel" (click)="cancelar()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <p>{{ mensagem }}</p>
+    <div class="actions">
+      <button class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+      <button class="btn btn-danger" (click)="confirmar()">Confirmar</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="layout">
+  <header class="topbar">
+    <span class="topbar-title">Escola</span>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>{{ editando ? 'Editar aluno' : 'Novo aluno' }}</h1>
+      <button class="btn btn-secondary" (click)="voltar()">← Voltar</button>
+    </div>
+
+    <div class="card">
+      <div class="loading" *ngIf="carregando">Carregando...</div>
+
+      <form *ngIf="!carregando" [formGroup]="form" (ngSubmit)="salvar()">
+        <div class="alert alert-error" *ngIf="erro">{{ erro }}</div>
+
+        <div class="form-grid">
+          <app-input-field
+            label="Nome completo"
+            placeholder="Nome do aluno"
+            formControlName="nome"
+            [showError]="nome.invalid && nome.touched"
+            errorMessage="Informe o nome (mínimo 3 caracteres)."
+          ></app-input-field>
+
+          <app-input-field
+            label="E-mail"
+            type="email"
+            placeholder="aluno@email.com"
+            formControlName="email"
+            [showError]="email.invalid && email.touched"
+            errorMessage="Informe um e-mail válido."
+          ></app-input-field>
+
+          <app-input-field
+            label="CPF"
+            placeholder="000.000.000-00"
+            formControlName="cpf"
+            mask="cpf"
+            [showError]="cpf.invalid && cpf.touched"
+            errorMessage="Informe o CPF no formato 000.000.000-00."
+          ></app-input-field>
+
+          <app-input-field
+            label="Telefone"
+            placeholder="(11) 99999-9999"
+            formControlName="telefone"
+            mask="telefone"
+            [showError]="telefone.invalid && telefone.touched"
+            errorMessage="Informe o telefone."
+          ></app-input-field>
+
+          <app-input-field
+            label="Data de nascimento"
+            type="date"
+            formControlName="dataNascimento"
+            [showError]="dataNascimento.invalid && dataNascimento.touched"
+            errorMessage="Informe a data de nascimento."
+          ></app-input-field>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="voltar()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="salvando">
+            {{ salvando ? 'Salvando...' : 'Salvar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
